@@ -1,0 +1,41 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Node
+node_modules
+npm-debug.log
+
+# Environment
+.env
+.env.backup
+.env.production
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Laravel
+/vendor
+/storage/*.key
+/public/hot
+/public/storage
+
+# Testing
+/coverage
+.phpunit.result.cache
+
+# Documentation
+README.md
+DOCUMENTATION_TECHNIQUE.md
+
+# Docker
+docker-compose.override.yml
