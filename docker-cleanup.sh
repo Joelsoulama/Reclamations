@@ -1,88 +1,44 @@
-#!/usr/bin/env zsh
+#!/bin/bash
 
-# Script de nettoyage complet Docker
-# Complete Docker cleanup script
-
-set -e
-
-# Couleurs pour l'affichage
-autoload -U colors && colors
-GREEN="%{$fg[green]%}"
-BLUE="%{$fg[blue]%}"
-YELLOW="%{$fg[yellow]%}"
-RED="%{$fg[red]%}"
-MAGENTA="%{$fg[magenta]%}"
-RESET="%{$reset_color%}"
-
-echo "${MAGENTA}🧹 Nettoyage complet de Docker...${RESET}"
-echo "${MAGENTA}🧹 Complete Docker cleanup...${RESET}"
+echo "🧹 Nettoyage complet Docker..."
 echo ""
 
-# Déterminer la commande docker-compose à utiliser
-if docker compose version &> /dev/null; then
-    DOCKER_COMPOSE=(docker compose)
-elif command -v docker-compose &> /dev/null; then
-    DOCKER_COMPOSE=(docker-compose)
-else
-    echo "${RED}❌ Ni 'docker compose' ni 'docker-compose' n'ont été trouvés.${RESET}"
-    exit 1
-fi
-
-# Demander confirmation
-echo "${RED}⚠️  ATTENTION / WARNING:${RESET}"
-echo "${YELLOW}Cette opération va supprimer:${RESET}"
-echo "${YELLOW}This operation will remove:${RESET}"
-echo "  ${RED}•${RESET} Tous les conteneurs de ce projet / All containers from this project"
-echo "  ${RED}•${RESET} Les volumes Docker (base de données) / Docker volumes (database)"
-echo "  ${RED}•${RESET} Les réseaux Docker / Docker networks"
-echo "  ${RED}•${RESET} Les images Docker / Docker images"
-echo ""
-echo -n "${YELLOW}Voulez-vous continuer? (oui/non) / Continue? (yes/no): ${RESET}"
-read -r response
-
-if [[ ! "$response" =~ ^([oO][uU][iI]|[yY][eE][sS]|[yY])$ ]]; then
-    echo "${BLUE}❌ Opération annulée.${RESET}"
-    echo "${BLUE}❌ Operation cancelled.${RESET}"
+# Confirmation
+read -p "⚠️  Voulez-vous vraiment nettoyer tous les conteneurs Docker ? (o/N) : " confirm
+if [[ ! $confirm =~ ^[Oo]$ ]]; then
+    echo "❌ Nettoyage annulé"
     exit 0
 fi
 
 echo ""
-echo "${YELLOW}🔄 Arrêt et suppression des conteneurs...${RESET}"
-echo "${YELLOW}🔄 Stopping and removing containers...${RESET}"
-"${DOCKER_COMPOSE[@]}" down -v
+echo "1️⃣ Arrêt de tous les conteneurs du projet..."
+docker compose down -v 2>/dev/null || true
 
 echo ""
-echo "${YELLOW}🗑️  Suppression des images Docker du projet...${RESET}"
-echo "${YELLOW}🗑️  Removing project Docker images...${RESET}"
-"${DOCKER_COMPOSE[@]}" down --rmi all
-
-echo ""
-echo "${YELLOW}🧹 Nettoyage des ressources Docker inutilisées...${RESET}"
-echo "${YELLOW}🧹 Cleaning unused Docker resources...${RESET}"
-
-# Supprimer les conteneurs arrêtés
-echo "${BLUE}  → Suppression des conteneurs arrêtés...${RESET}"
+echo "2️⃣ Suppression des conteneurs arrêtés..."
 docker container prune -f
 
-# Supprimer les images non utilisées
-echo "${BLUE}  → Suppression des images non utilisées...${RESET}"
+echo ""
+echo "3️⃣ Suppression des images non utilisées..."
 docker image prune -f
 
-# Supprimer les volumes non utilisés
-echo "${BLUE}  → Suppression des volumes non utilisés...${RESET}"
+echo ""
+echo "4️⃣ Suppression des volumes non utilisés..."
 docker volume prune -f
 
-# Supprimer les réseaux non utilisés
-echo "${BLUE}  → Suppression des réseaux non utilisés...${RESET}"
+echo ""
+echo "5️⃣ Suppression des réseaux non utilisés..."
 docker network prune -f
 
 echo ""
-echo "${GREEN}✅ Nettoyage complet terminé!${RESET}"
-echo "${GREEN}✅ Complete cleanup finished!${RESET}"
+echo "6️⃣ Nettoyage du cache de build..."
+docker builder prune -f
+
 echo ""
-echo "${BLUE}📊 Espace disque libéré / Disk space freed:${RESET}"
+echo "📊 Espace libéré :"
 docker system df
 
 echo ""
-echo "${BLUE}💡 Pour redémarrer l'application / To restart:${RESET}"
-echo "   ${YELLOW}./docker-start.sh${RESET}"
+echo "✅ Nettoyage terminé !"
+echo ""
+echo "💡 Pour redémarrer l'application : ./docker-start.sh"

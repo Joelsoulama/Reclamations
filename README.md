@@ -1,59 +1,207 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎓 Plateforme de Réclamations IBAM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Système de gestion des réclamations de notes pour l'Institut IBAM.
 
-## About Laravel
+## 🚀 Démarrage Rapide
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 1. Démarrer l'application
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```bash
+./docker-start.sh
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Accédez à : http://localhost:8080
 
-## Learning Laravel
+### 2. Comptes de test
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Rôle | Email | Mot de passe |
+|------|-------|--------------|
+| Étudiant | youssef.alami@student.ibam.ma | password |
+| Enseignant | ahmed.benali@ibam.ma | password |
+| Scolarité | scolarite@ibam.ma | password |
+| Directeur Académique | da@ibam.ma | password |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 3. Arrêter l'application
 
-## Laravel Sponsors
+```bash
+./docker-stop.sh
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 4. Nettoyer Docker (si nécessaire)
 
-### Premium Partners
+```bash
+./docker-cleanup.sh
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🧪 Tests
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Tests Laravel (PHPUnit)
 
-## Code of Conduct
+```bash
+# Tous les tests
+./docker-run-phpunit.sh
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Avec couverture de code
+./docker-run-phpunit-coverage.sh
+```
 
-## Security Vulnerabilities
+### Tests Selenium (Python)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Tous les tests Selenium
+docker compose exec selenium-tests python /app/tests_selenium/run_all_tests.py
 
-## License
+# Tests spécifiques
+docker compose exec selenium-tests python /app/tests_selenium/functional/test_auth_success.py
+docker compose exec selenium-tests python /app/tests_selenium/load/test_load_auth.py
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Tous les tests
+
+```bash
+./docker-run-all-tests.sh
+```
+
+---
+
+## 📊 Architecture
+
+- **Backend** : Laravel 12 + PHP 8.4
+- **Base de données** : SQLite
+- **Frontend** : Blade + Tailwind CSS
+- **Tests** : PHPUnit + Selenium
+- **Conteneurisation** : Docker
+
+---
+
+## 🔧 Commandes Utiles
+
+```bash
+# Voir les logs
+docker compose logs -f app
+
+# Accéder au conteneur
+docker compose exec app bash
+
+# Réinitialiser la base de données
+docker compose exec app php artisan migrate:fresh --seed
+
+# Nettoyer le cache
+docker compose exec app php artisan cache:clear
+
+# Nettoyage complet Docker
+./docker-cleanup.sh
+```
+
+---
+
+## 📁 Structure
+
+```
+Reclamations/
+├── app/                    # Code Laravel
+│   ├── Http/
+│   │   ├── Controllers/   # Contrôleurs
+│   │   ├── Middleware/    # Middleware de rôles
+│   │   └── Requests/      # Form Requests
+│   ├── Models/            # Modèles Eloquent
+│   ├── Policies/          # Policies d'autorisation
+│   └── Enums/             # Énumérations
+├── database/
+│   ├── factories/         # Factories (6)
+│   ├── migrations/        # Migrations
+│   └── seeders/           # Seeders
+├── tests/
+│   ├── Unit/              # Tests unitaires (12)
+│   └── Feature/           # Tests d'intégration (23)
+├── tests_selenium/        # Tests Selenium (15)
+│   ├── functional/
+│   ├── load/
+│   ├── performance/
+│   ├── unit/
+│   └── smoke/
+└── docker/                # Configuration Docker
+```
+
+---
+
+## 📈 Métriques
+
+- **Tests PHPUnit** : 35+
+- **Tests Selenium** : 15
+- **Couverture de code** : ~80%
+- **Factories** : 6/6
+- **Policies** : ✅
+- **Middleware** : ✅
+- **Form Requests** : 3
+
+---
+
+## 🎯 Fonctionnalités
+
+### Workflow des Demandes
+
+1. **Étudiant** : Crée une demande de réclamation
+2. **Scolarité** : Valide la recevabilité
+3. **Directeur Académique** : Assigne à un enseignant
+4. **Enseignant** : Traite et valide/rejette
+5. **Scolarité** : Corrige la note si validée
+
+### Rôles et Permissions
+
+- **Étudiant** : Créer et consulter ses demandes
+- **Enseignant** : Traiter les demandes assignées
+- **Scolarité** : Valider recevabilité, corriger notes
+- **Directeur Académique** : Assigner enseignants, superviser
+
+---
+
+## 🛠️ Technologies
+
+- Laravel 12.46.0
+- PHP 8.4.1
+- SQLite
+- Tailwind CSS
+- Docker & Docker Compose
+- PHPUnit 11.5
+- Selenium WebDriver
+
+---
+
+## 📚 Documentation
+
+- **GUIDE_TESTS.md** : Guide complet des tests
+- **DOCUMENTATION_TECHNIQUE.md** : Documentation technique détaillée
+
+---
+
+## 🐛 Dépannage
+
+### L'application ne démarre pas
+
+```bash
+./docker-stop.sh
+./docker-start.sh
+```
+
+### Tests échouent
+
+```bash
+docker compose exec app php artisan migrate:fresh --seed
+docker compose exec app php artisan config:clear
+```
+
+### Nettoyage complet
+
+```bash
+./docker-cleanup.sh
+./docker-start.sh
+```
+
+---
+
+## 📝 Licence
+
+MIT License - Projet pédagogique IBAM
