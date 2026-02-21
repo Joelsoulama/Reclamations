@@ -55,7 +55,8 @@ def main():
     print("Ce script exécute tous les tests Selenium pour la plateforme.")
     print("Assurez-vous que l'application est démarrée sur http://localhost:8080\n")
     
-    input("Appuyez sur Entrée pour commencer les tests...")
+    # Suppression de l'input pour permettre l'exécution automatique
+    print("▶️  Démarrage automatique des tests...\n")
     
     tests = [
         # Smoke Tests

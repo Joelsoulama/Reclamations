@@ -20,23 +20,24 @@ def get_driver():
     chrome_options.add_argument("--window-size=1920,1080")
     chrome_options.add_argument("--disable-software-rasterizer")
     chrome_options.add_argument("--disable-extensions")
+    chrome_options.add_argument("--disable-blink-features=AutomationControlled")
+    chrome_options.page_load_strategy = 'eager'
     
     try:
-        # Essayer d'utiliser ChromeDriver automatiquement
         service = Service()
         driver = webdriver.Chrome(service=service, options=chrome_options)
     except Exception as e:
         print(f"Erreur avec ChromeDriver automatique: {e}")
-        # Fallback: utiliser webdriver-manager
         try:
             service = Service(ChromeDriverManager().install())
             driver = webdriver.Chrome(service=service, options=chrome_options)
         except Exception as e2:
             print(f"Erreur avec webdriver-manager: {e2}")
-            # Dernier essai: Chrome sans service spécifique
             driver = webdriver.Chrome(options=chrome_options)
     
-    driver.implicitly_wait(10)
+    driver.set_page_load_timeout(30)
+    driver.set_script_timeout(30)
+    driver.implicitly_wait(5)
     return driver
 
 # Comptes de test

@@ -2,12 +2,13 @@
 Exercice 6 : Test unitaire - Vérification du titre de la page
 """
 import sys
+import os
 import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-sys.path.append('..')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import get_driver, BASE_URL
 
 

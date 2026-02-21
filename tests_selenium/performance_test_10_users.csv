@@ -1,0 +1,11 @@
+user_id,email,timestamp,page_load_time,form_fill_time,submit_time,redirect_time,total_time,status,error_message
+3,scolarite@ibam.ma,2026-02-21 11:38:16.662060,2.342,1.308,0.697,2.283,9.612,SUCCESS,
+9,youssef.alami@student.ibam.ma,2026-02-21 11:38:16.677901,2.57,1.172,0.614,2.699,10.008,SUCCESS,
+10,ahmed.benali@ibam.ma,2026-02-21 11:38:16.679474,2.803,1.341,1.735,1.716,10.783,SUCCESS,
+8,da@ibam.ma,2026-02-21 11:38:16.672938,3.974,1.227,2.713,0.091,11.315,SUCCESS,
+4,da@ibam.ma,2026-02-21 11:38:16.665107,3.448,1.423,0.805,2.497,11.598,SUCCESS,
+7,scolarite@ibam.ma,2026-02-21 11:38:16.670766,3.589,1.383,0.763,2.113,11.909,SUCCESS,
+2,ahmed.benali@ibam.ma,2026-02-21 11:38:16.661607,4.288,2.276,0.38,1.353,12.35,SUCCESS,
+6,ahmed.benali@ibam.ma,2026-02-21 11:38:16.668473,4.369,1.966,1.431,1.125,12.544,SUCCESS,
+1,youssef.alami@student.ibam.ma,2026-02-21 11:38:16.661341,2.922,1.696,1.496,2.715,12.594,SUCCESS,
+5,youssef.alami@student.ibam.ma,2026-02-21 11:38:16.668065,4.99,2.404,1.311,0.005,12.837,SUCCESS,

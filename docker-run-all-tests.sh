@@ -4,12 +4,12 @@ echo "🚀 Exécution de TOUS les tests (PHPUnit + Selenium)..."
 echo ""
 
 echo "1️⃣ Tests PHPUnit Laravel..."
-docker compose exec app ./vendor/bin/phpunit --testdox
+docker compose exec app php vendor/bin/phpunit --testdox
 PHPUNIT_EXIT=$?
 
 echo ""
 echo "2️⃣ Tests Selenium Python..."
-docker compose exec selenium-tests python /app/tests_selenium/run_all_tests.py
+docker compose exec selenium-tests python tests_selenium/run_all_tests.py
 SELENIUM_EXIT=$?
 
 echo ""

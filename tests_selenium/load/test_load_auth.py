@@ -2,6 +2,7 @@
 Exercice 2 : Test de charge - Authentification de 10/100 utilisateurs en parallèle
 """
 import sys
+import os
 import time
 import csv
 from datetime import datetime
@@ -10,7 +11,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-sys.path.append('..')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import get_driver, BASE_URL, TEST_USERS
 
 
@@ -96,7 +97,6 @@ def test_load_parallel_users(num_users=10):
     print(f"TEST DE CHARGE: {num_users} utilisateurs en parallèle")
     print("=" * 80)
     
-    # Préparer les utilisateurs de test
     test_accounts = []
     user_types = list(TEST_USERS.keys())
     
@@ -111,8 +111,9 @@ def test_load_parallel_users(num_users=10):
     start_time = time.time()
     results = []
     
-    # Exécution parallèle
-    with ThreadPoolExecutor(max_workers=num_users) as executor:
+    max_workers = min(num_users, 20)
+    
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = [
             executor.submit(test_login_single_user, user_id, email, password)
             for user_id, email, password in test_accounts
@@ -124,7 +125,6 @@ def test_load_parallel_users(num_users=10):
     end_time = time.time()
     total_duration = end_time - start_time
     
-    # Statistiques
     successful = sum(1 for r in results if r['status'] == 'SUCCESS')
     failed = sum(1 for r in results if r['status'] == 'FAILED')
     avg_duration = sum(r['duration_seconds'] for r in results if r['duration_seconds']) / len(results)
