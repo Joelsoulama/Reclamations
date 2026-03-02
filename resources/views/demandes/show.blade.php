@@ -213,7 +213,7 @@
                         
                         <div id="nouvelle_note_div" class="">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Note à corriger <span class="text-red-500">*</span></label>
-                            <input type="number" name="nouvelle_note" step="0.01" min="0" max="20" class="w-full px-3 py-2 border border-gray-300 rounded-lg" placeholder="{{ $demande->note_concernee }}" required>
+                            <input type="number" id="nouvelle_note_input" name="nouvelle_note" step="0.01" min="0" max="20" class="w-full px-3 py-2 border border-gray-300 rounded-lg" placeholder="{{ $demande->note_concernee }}" required>
                             <p class="text-xs text-gray-500 mt-1">Note actuelle : {{ $demande->note_concernee }}/20</p>
                         </div>
                         
@@ -275,10 +275,13 @@
     <script>
         function toggleNouvelleNote(select) {
             const nouvelleNoteDiv = document.getElementById('nouvelle_note_div');
+            const nouvelleNoteInput = document.getElementById('nouvelle_note_input');
             if (select.value === 'validee') {
                 nouvelleNoteDiv.classList.remove('hidden');
+                nouvelleNoteInput.required = true;
             } else {
                 nouvelleNoteDiv.classList.add('hidden');
+                nouvelleNoteInput.required = false;
             }
         }
     </script>

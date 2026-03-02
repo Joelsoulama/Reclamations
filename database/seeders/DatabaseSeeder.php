@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Filiere;
 use App\Models\Matiere;
 use App\Models\Note;
+use App\Models\Demande;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -262,6 +263,40 @@ class DatabaseSeeder extends Seeder
             'etudiant_id' => $etudiant2->id,
             'matiere_id' => $economie->id,
             'valeur' => 10.25
+        ]);
+
+        // Créer des demandes en cours
+        Demande::create([
+            'objet' => 'Réclamation note Laravel',
+            'motif' => 'Je pense mériter une meilleure note car j\'ai bien répondu aux questions',
+            'justification' => 'J\'ai fourni un code fonctionnel et respecté toutes les consignes',
+            'etudiant_id' => $etudiant1->id,
+            'matiere_id' => $laravel->id,
+            'note_concernee' => 8.00,
+            'statut' => 'en_cours',
+            'enseignant_id' => $enseignant2->id
+        ]);
+        
+        Demande::create([
+            'objet' => 'Contestation note Finance',
+            'motif' => 'Erreur de calcul dans la correction',
+            'justification' => 'Mes calculs sont corrects selon le barème',
+            'etudiant_id' => $etudiant2->id,
+            'matiere_id' => $finance->id,
+            'note_concernee' => 9.50,
+            'statut' => 'en_cours',
+            'enseignant_id' => $enseignant8->id
+        ]);
+        
+        Demande::create([
+            'objet' => 'Révision note React',
+            'motif' => 'Question mal comprise',
+            'justification' => 'Ma réponse correspond à une autre interprétation valide',
+            'etudiant_id' => $etudiant1->id,
+            'matiere_id' => $react->id,
+            'note_concernee' => 11.25,
+            'statut' => 'recevable',
+            'enseignant_id' => $enseignant4->id
         ]);
     }
 }
